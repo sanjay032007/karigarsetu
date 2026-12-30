@@ -281,6 +281,25 @@ body {
   animation: fadeInSoft 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+@keyframes marqueeSlow {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee-slow {
+  display: flex;
+  width: max-content;
+  animation: marqueeSlow 36s linear infinite;
+}
+
+.animate-marquee-slow:hover {
+  animation-play-state: paused;
+}
+
 /* Clean mobile horizontal strip helper */
 .no-scrollbar::-webkit-scrollbar {
   display: none;
