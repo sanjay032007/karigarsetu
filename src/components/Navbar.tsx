@@ -27,11 +27,11 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-50 bg-[#F5EBD7]/95 backdrop-blur-md border-b border-[#C9973E]/55">
-      <div className="max-w-7xl mx-auto px-4 md:px-8 h-[72px] flex items-center justify-between gap-6">
+      <div className="max-w-7xl mx-auto px-4 md:px-8 h-[64px] sm:h-[72px] flex items-center justify-between gap-3 sm:gap-6">
         {/* Brand with User's Uploaded Uttar Pradesh Doodle Logo */}
         <Link
           href="/"
-          className="flex items-center gap-3 shrink-0 group"
+          className="flex items-center gap-2.5 sm:gap-3 shrink-0 group min-w-0"
           onClick={(e) => {
             if (pathname === "/") {
               e.preventDefault();
@@ -39,18 +39,18 @@ export function Navbar() {
             }
           }}
         >
-          <div className="w-11 h-11 rounded-full overflow-hidden border-[1.5px] border-[#C9973E] bg-[#F5EBD7] shrink-0 shadow-[0_2px_8px_rgba(122,132,80,0.2)] group-hover:border-[#B85C38] transition-colors">
+          <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-full overflow-hidden border-[1.5px] border-[#C9973E] bg-[#F5EBD7] shrink-0 shadow-[0_2px_8px_rgba(122,132,80,0.2)] group-hover:border-[#B85C38] transition-colors">
             <img
               src={assetPath("/images/up-doodle-loader.jpg")}
               alt="KarigarSetu Uttar Pradesh logo"
               className="w-full h-full object-cover scale-110 mix-blend-multiply"
             />
           </div>
-          <div className="leading-none">
-            <span className="block font-serif text-[22px] font-bold tracking-tight text-[#1F1915] group-hover:text-[#B85C38] transition-colors whitespace-nowrap">
+          <div className="leading-none min-w-0">
+            <span className="block font-serif text-[19px] sm:text-[22px] font-bold tracking-tight text-[#1F1915] group-hover:text-[#B85C38] transition-colors whitespace-nowrap">
               {t(lang, "brand")}
             </span>
-            <span className="block text-[9px] tracking-[0.2em] uppercase text-[#6B5B4C] mt-1 whitespace-nowrap">
+            <span className="block text-[8px] sm:text-[9px] tracking-[0.18em] sm:tracking-[0.2em] uppercase text-[#6B5B4C] mt-1 whitespace-nowrap">
               {t(lang, "tagline")}
             </span>
           </div>
@@ -118,13 +118,15 @@ export function Navbar() {
 
       {/* Mobile Drawer */}
       {open && (
-        <div className="lg:hidden border-t border-[#241D17]/15 bg-[#FCF9F2] px-5 py-4 space-y-2">
+        <div className="lg:hidden border-t border-[#C9973E]/45 bg-[#FAF3E4] px-5 py-4 space-y-1 shadow-[0_12px_28px_-12px_rgba(35,30,24,0.22)]">
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               onClick={() => setOpen(false)}
-              className="block py-2 text-xs uppercase tracking-[0.14em] font-semibold border-b border-dashed border-[#241D17]/15 text-[#1F1915]"
+              className={`block py-3 text-xs uppercase tracking-[0.14em] font-semibold border-b border-dashed border-[#C9973E]/40 transition-colors ${
+                isActive(link.href) ? "text-[#B85C38]" : "text-[#231E18]"
+              }`}
             >
               {link.label}
             </Link>
@@ -132,15 +134,20 @@ export function Navbar() {
           <Link
             href="/account"
             onClick={() => setOpen(false)}
-            className="block py-2 text-xs uppercase tracking-[0.14em] font-semibold border-b border-dashed border-[#241D17]/15 text-[#1F1915]"
+            className="flex items-center justify-between py-3 text-xs uppercase tracking-[0.14em] font-semibold border-b border-dashed border-[#C9973E]/40 text-[#231E18]"
           >
-            {t(lang, "navCustomerDash")}
+            <span>{t(lang, "navCustomerDash")}</span>
+            {wishlistIds.length > 0 && (
+              <span className="font-mono text-[10px] px-2 py-0.5 bg-[#B85C38] text-[#F5EBD7] rounded-full">
+                {wishlistIds.length}
+              </span>
+            )}
           </Link>
-          <div className="pt-2">
+          <div className="pt-3">
             <Link
               href="/artisan?tab=register"
               onClick={() => setOpen(false)}
-              className="block w-full text-center py-2.5 bg-[#B85C38] text-[#F5EBD7] text-xs font-semibold uppercase tracking-[0.12em]"
+              className="btn-letterpress w-full py-3"
             >
               {t(lang, "navJoinArtisan")}
             </Link>

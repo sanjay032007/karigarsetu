@@ -281,6 +281,15 @@ body {
   animation: fadeInSoft 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+/* Clean mobile horizontal strip helper */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 /* Clean print layout for downloadable QR hang-tags */
 @media print {
   body * {

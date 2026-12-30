@@ -12,7 +12,7 @@ export function Footer() {
   return (
     <footer className="relative z-40 w-full bg-[#7A8450] text-[#F5EBD7] border-t-4 border-[#C9973E]">
       {/* Exact symmetric 4 equal columns */}
-      <div className="max-w-7xl mx-auto px-6 md:px-10 py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+      <div className="max-w-7xl mx-auto px-5 sm:px-6 md:px-10 py-10 sm:py-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10">
         {/* Column 1: Brand */}
         <div className="flex flex-col">
           <Link href="/" className="inline-flex items-center gap-3 pb-3 mb-4 border-b border-[#C9973E]/70">
@@ -88,7 +88,7 @@ export function Footer() {
 
       {/* Bottom Terracotta Strip */}
       <div className="bg-[#B85C38] text-[#F5EBD7] border-t border-[#C9973E]/50">
-        <div className="max-w-7xl mx-auto px-6 md:px-10 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-2 text-[11px] uppercase tracking-[0.15em]">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6 md:px-10 py-3.5 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left text-[10px] sm:text-[11px] uppercase tracking-[0.14em] sm:tracking-[0.15em]">
           <span>© {new Date().getFullYear()} {t(lang, "brand")} · Uttar Pradesh Traditional Crafts</span>
           <span>{lang === "en" ? "Direct Artisan Trade · Zero Middlemen" : "सीधा कारीगर व्यापार"}</span>
         </div>
